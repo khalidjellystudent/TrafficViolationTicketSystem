@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TrafficViolationTicketSystem.Application/TrafficViolationTicketSystem.Application.csproj" />
+    <Project Path="src/TrafficViolationTicketSystem.Domain/TrafficViolationTicketSystem.Domain.csproj" />
+    <Project Path="src/TrafficViolationTicketSystem.Infrastructure/TrafficViolationTicketSystem.Infrastructure.csproj" />
+    <Project Path="src/TrafficViolationTicketSystem.Web/TrafficViolationTicketSystem.Web.csproj" />
+  </Folder>
+</Solution>

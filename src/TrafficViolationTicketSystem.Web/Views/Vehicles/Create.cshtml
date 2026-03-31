@@ -1,0 +1,67 @@
+@model TrafficViolationTicketSystem.Domain.Entities.Vehicle
+@{
+    ViewData["Title"] = "Add Vehicle";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-car-front me-2"></i>Add Vehicle</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to List
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="LicensePlate" class="form-label fw-semibold"></label>
+                    <input asp-for="LicensePlate" class="form-control" placeholder="e.g. ABC-1234" />
+                    <span asp-validation-for="LicensePlate" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="OwnerId" class="form-label fw-semibold">Owner (Driver)</label>
+                    <select asp-for="OwnerId" asp-items="ViewBag.Owners" class="form-select">
+                        <option value="">-- Select Owner --</option>
+                    </select>
+                    <span asp-validation-for="OwnerId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Make" class="form-label fw-semibold"></label>
+                    <input asp-for="Make" class="form-control" placeholder="e.g. Toyota" />
+                    <span asp-validation-for="Make" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Model" class="form-label fw-semibold"></label>
+                    <input asp-for="Model" class="form-control" placeholder="e.g. Camry" />
+                    <span asp-validation-for="Model" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Year" class="form-label fw-semibold"></label>
+                    <input asp-for="Year" type="number" class="form-control" min="1900" max="2030" />
+                    <span asp-validation-for="Year" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Color" class="form-label fw-semibold"></label>
+                    <input asp-for="Color" class="form-control" placeholder="e.g. White" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="VehicleType" class="form-label fw-semibold"></label>
+                    <select asp-for="VehicleType" asp-items="Html.GetEnumSelectList<TrafficViolationTicketSystem.Domain.Entities.VehicleType>()" class="form-select">
+                    </select>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save me-1"></i> Save Vehicle
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

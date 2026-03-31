@@ -1,0 +1,57 @@
+@model TrafficViolationTicketSystem.Domain.Entities.ViolationType
+@{
+    ViewData["Title"] = "Add Violation Type";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-plus-circle me-2"></i>Add Violation Type</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to List
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label asp-for="Name" class="form-label fw-semibold"></label>
+                    <input asp-for="Name" class="form-control" placeholder="e.g. Speeding" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Severity" class="form-label fw-semibold"></label>
+                    <select asp-for="Severity" asp-items="Html.GetEnumSelectList<TrafficViolationTicketSystem.Domain.Entities.ViolationSeverity>()" class="form-select"></select>
+                </div>
+                <div class="col-md-12">
+                    <label asp-for="Description" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Description" class="form-control" rows="2" placeholder="Describe the violation..."></textarea>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="FineAmount" class="form-label fw-semibold"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input asp-for="FineAmount" type="number" step="0.01" min="0" class="form-control" />
+                    </div>
+                    <span asp-validation-for="FineAmount" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="DemeritPoints" class="form-label fw-semibold"></label>
+                    <input asp-for="DemeritPoints" type="number" min="0" class="form-control" />
+                    <span asp-validation-for="DemeritPoints" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save me-1"></i> Save
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

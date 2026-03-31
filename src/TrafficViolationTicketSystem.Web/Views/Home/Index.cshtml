@@ -1,0 +1,197 @@
+﻿@model TrafficViolationTicketSystem.Application.Services.DashboardStats
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-speedometer2 me-2"></i>Dashboard</h2>
+    <a asp-controller="Tickets" asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i> Issue New Ticket
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card text-bg-primary shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title text-uppercase small">Total Tickets</h6>
+                        <h2 class="fw-bold mb-0">@Model.TotalTickets</h2>
+                    </div>
+                    <i class="bi bi-ticket-fill fs-1 opacity-50"></i>
+                </div>
+            </div>
+            <div class="card-footer border-0 bg-transparent">
+                <a asp-controller="Tickets" asp-action="Index" class="text-white small">View all <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-bg-danger shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title text-uppercase small">Unpaid Tickets</h6>
+                        <h2 class="fw-bold mb-0">@Model.UnpaidTickets</h2>
+                    </div>
+                    <i class="bi bi-exclamation-triangle-fill fs-1 opacity-50"></i>
+                </div>
+            </div>
+            <div class="card-footer border-0 bg-transparent">
+                <a asp-controller="Tickets" asp-action="Index" asp-route-status="Unpaid" class="text-white small">View unpaid <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-bg-success shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title text-uppercase small">Paid Tickets</h6>
+                        <h2 class="fw-bold mb-0">@Model.PaidTickets</h2>
+                    </div>
+                    <i class="bi bi-check-circle-fill fs-1 opacity-50"></i>
+                </div>
+            </div>
+            <div class="card-footer border-0 bg-transparent">
+                <a asp-controller="Tickets" asp-action="Index" asp-route-status="Paid" class="text-white small">View paid <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-bg-warning shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title text-uppercase small">Appealed Tickets</h6>
+                        <h2 class="fw-bold mb-0">@Model.AppealedTickets</h2>
+                    </div>
+                    <i class="bi bi-arrow-return-left fs-1 opacity-50"></i>
+                </div>
+            </div>
+            <div class="card-footer border-0 bg-transparent">
+                <a asp-controller="Tickets" asp-action="Index" asp-route-status="Appealed" class="text-white small">View appealed <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-muted text-uppercase small">Registered Drivers</h6>
+                        <h2 class="fw-bold">@Model.TotalDrivers</h2>
+                    </div>
+                    <div class="bg-info bg-opacity-10 rounded-circle p-3">
+                        <i class="bi bi-person-fill fs-3 text-info"></i>
+                    </div>
+                </div>
+                <a asp-controller="Drivers" asp-action="Index" class="btn btn-sm btn-outline-info mt-2">
+                    Manage Drivers
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-muted text-uppercase small">Registered Vehicles</h6>
+                        <h2 class="fw-bold">@Model.TotalVehicles</h2>
+                    </div>
+                    <div class="bg-secondary bg-opacity-10 rounded-circle p-3">
+                        <i class="bi bi-car-front-fill fs-3 text-secondary"></i>
+                    </div>
+                </div>
+                <a asp-controller="Vehicles" asp-action="Index" class="btn btn-sm btn-outline-secondary mt-2">
+                    Manage Vehicles
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-title text-muted text-uppercase small">Fines Overview</h6>
+                <div class="d-flex justify-content-between mt-2">
+                    <span class="text-muted">Total Fines</span>
+                    <span class="fw-bold text-danger">@Model.TotalFines.ToString("C")</span>
+                </div>
+                <hr class="my-1" />
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted">Collected</span>
+                    <span class="fw-bold text-success">@Model.CollectedFines.ToString("C")</span>
+                </div>
+                <hr class="my-1" />
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted">Outstanding</span>
+                    <span class="fw-bold text-warning">@((Model.TotalFines - Model.CollectedFines).ToString("C"))</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-transparent fw-bold">
+                <i class="bi bi-lightning-fill text-warning me-1"></i> Quick Actions
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-controller="Tickets" asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-1"></i> Issue New Ticket
+                    </a>
+                    <a asp-controller="Drivers" asp-action="Create" class="btn btn-outline-primary">
+                        <i class="bi bi-person-plus me-1"></i> Register New Driver
+                    </a>
+                    <a asp-controller="Vehicles" asp-action="Create" class="btn btn-outline-secondary">
+                        <i class="bi bi-car-front me-1"></i> Register New Vehicle
+                    </a>
+                    <a asp-controller="Officers" asp-action="Create" class="btn btn-outline-dark">
+                        <i class="bi bi-person-badge me-1"></i> Add New Officer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-transparent fw-bold">
+                <i class="bi bi-bar-chart-fill text-primary me-1"></i> Collection Rate
+            </div>
+            <div class="card-body">
+                @{
+                    var rate = Model.TotalFines > 0 ? (Model.CollectedFines / Model.TotalFines) * 100 : 0;
+                }
+                <p class="text-muted mb-1">Fine Collection Rate</p>
+                <div class="progress mb-3" style="height: 25px;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: @rate%">
+                        @rate.ToString("F1")%
+                    </div>
+                </div>
+                <p class="text-muted mb-1">Ticket Payment Rate</p>
+                @{
+                    var payRate = Model.TotalTickets > 0 ? ((decimal)Model.PaidTickets / Model.TotalTickets) * 100 : 0;
+                }
+                <div class="progress" style="height: 25px;">
+                    <div class="progress-bar bg-primary" role="progressbar" style="width: @payRate%">
+                        @payRate.ToString("F1")%
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

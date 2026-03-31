@@ -1,0 +1,47 @@
+@model TrafficViolationTicketSystem.Domain.Entities.Vehicle
+@{
+    ViewData["Title"] = "Vehicle Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-car-front me-2"></i>Vehicle Details</h2>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="bi bi-pencil me-1"></i> Edit
+        </a>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white fw-bold">
+        <i class="bi bi-info-circle me-1"></i> Vehicle Information
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">License Plate</dt>
+            <dd class="col-sm-9"><span class="badge bg-dark fs-6">@Model.LicensePlate</span></dd>
+            <dt class="col-sm-3">Make</dt>
+            <dd class="col-sm-9">@Model.Make</dd>
+            <dt class="col-sm-3">Model</dt>
+            <dd class="col-sm-9">@Model.Model</dd>
+            <dt class="col-sm-3">Year</dt>
+            <dd class="col-sm-9">@Model.Year</dd>
+            <dt class="col-sm-3">Color</dt>
+            <dd class="col-sm-9">@Model.Color</dd>
+            <dt class="col-sm-3">Type</dt>
+            <dd class="col-sm-9"><span class="badge bg-secondary">@Model.VehicleType</span></dd>
+            <dt class="col-sm-3">Owner</dt>
+            <dd class="col-sm-9">
+                @if (Model.Owner is not null)
+                {
+                    <a asp-controller="Drivers" asp-action="Details" asp-route-id="@Model.Owner.Id">
+                        @Model.Owner.FullName
+                    </a>
+                }
+            </dd>
+        </dl>
+    </div>
+</div>

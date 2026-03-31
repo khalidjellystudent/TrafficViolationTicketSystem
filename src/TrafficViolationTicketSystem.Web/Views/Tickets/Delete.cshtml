@@ -1,0 +1,39 @@
+@model TrafficViolationTicketSystem.Domain.Entities.Ticket
+@{
+    ViewData["Title"] = "Delete Ticket";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-danger"><i class="bi bi-trash me-2"></i>Delete Ticket</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to List
+    </a>
+</div>
+
+<div class="card shadow-sm border-danger">
+    <div class="card-header bg-danger text-white">
+        <i class="bi bi-exclamation-triangle-fill me-1"></i> Confirm Deletion
+    </div>
+    <div class="card-body">
+        <p class="fs-5">Are you sure you want to delete ticket <strong>@Model.TicketNumber</strong>?</p>
+        <dl class="row">
+            <dt class="col-sm-3">Driver</dt>
+            <dd class="col-sm-9">@Model.Driver?.FullName</dd>
+            <dt class="col-sm-3">Vehicle</dt>
+            <dd class="col-sm-9">@Model.Vehicle?.LicensePlate</dd>
+            <dt class="col-sm-3">Violation</dt>
+            <dd class="col-sm-9">@Model.ViolationType?.Name</dd>
+            <dt class="col-sm-3">Fine</dt>
+            <dd class="col-sm-9 fw-bold text-danger">@Model.FineAmount.ToString("C")</dd>
+        </dl>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash me-1"></i> Yes, Delete
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
